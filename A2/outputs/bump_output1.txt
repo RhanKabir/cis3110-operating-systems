@@ -1,0 +1,14 @@
+alloc 1000: OK ptr=1000
+alloc 1000: OK ptr=2000
+alloc 1000: OK ptr=3000
+alloc 1000: OK ptr=4000
+alloc 1000: FAILED ptr=4000
+dealloc: OK
+
+    0 +---------------+ <-- cur
+       | FREE          |
+       | 4096       B |
+ 4096 +---------------+
+
+Summary: 0 used, 4096 free
+

@@ -1,0 +1,52 @@
+Strategy: first-fit
+alloc 5000: OK id=0 data_ptr=8
+alloc 50: OK id=1 data_ptr=5016
+alloc 10000: OK id=2 data_ptr=5080
+alloc 50: OK id=3 data_ptr=15088
+alloc 10000: OK id=4 data_ptr=15152
+dealloc 0: OK
+dealloc 3: OK
+alloc 50: OK id=5 data_ptr=8
+dealloc 5: OK
+dealloc 6: FAILED
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  5000       |
+      | prev:  NULL        |
+      | next:  5008       |
+ 5008 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  56         |
+      | prev:  0          |
+      | next:  5072       |
+ 5072 +--------------------+
+      | Block 2   [USED]   |
+      | header:  8          |
+      | data:  10000      |
+      | prev:  5008       |
+      | next:  15080      |
+15080 +--------------------+
+      | Block 3   [FREE]   |
+      | header:  8          |
+      | data:  56         |
+      | prev:  5072       |
+      | next:  15144      |
+15144 +--------------------+
+      | Block 4   [USED]   |
+      | header:  8          |
+      | data:  10000      |
+      | prev:  15080      |
+      | next:  25152      |
+25152 +--------------------+
+      | Block 5   [FREE]   |
+      | header:  8          |
+      | data:  40375      |
+      | prev:  15144      |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 6 blocks, 20080 used, 45455 free
+

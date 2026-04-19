@@ -1,0 +1,11 @@
+alloc 5000
+alloc 50
+alloc 10000
+alloc 50
+alloc 10000
+dealloc 0
+dealloc 3
+alloc 50
+dealloc 5
+dealloc 6
+mmap

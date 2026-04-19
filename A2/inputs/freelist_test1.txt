@@ -1,0 +1,5 @@
+alloc 100
+alloc 100
+dealloc 0
+dealloc 0
+mmap

@@ -1,0 +1,28 @@
+Strategy: best-fit
+alloc 100: OK id=0 data_ptr=8
+alloc 100: OK id=1 data_ptr=120
+dealloc 0: OK
+dealloc 0: FAILED
+
+    0 +--------------------+
+      | Block 0   [FREE]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  NULL        |
+      | next:  112        |
+  112 +--------------------+
+      | Block 1   [USED]   |
+      | header:  8          |
+      | data:  104        |
+      | prev:  0          |
+      | next:  224        |
+  224 +--------------------+
+      | Block 2   [FREE]   |
+      | header:  8          |
+      | data:  65303      |
+      | prev:  112        |
+      | next:  NULL        |
+65535 +--------------------+
+
+Summary: 3 blocks, 112 used, 65423 free
+

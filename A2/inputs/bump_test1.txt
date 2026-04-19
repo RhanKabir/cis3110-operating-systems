@@ -1,0 +1,7 @@
+alloc 1000
+alloc 1000
+alloc 1000
+alloc 1000
+alloc 1000
+dealloc
+mmap
